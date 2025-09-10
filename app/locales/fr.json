@@ -1,0 +1,10 @@
+{
+  "Home": {
+    "title": "Bienvenue chez ProBooking",
+    "welcome": "Choisissez une date et réservez votre créneau.",
+    "name_label": "Votre nom",
+    "date_label": "Date",
+    "book_button": "Réserver",
+    "success": "Réservation réussie pour {{name}} le {{date}} !"
+  }
+}

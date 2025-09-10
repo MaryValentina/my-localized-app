@@ -1,0 +1,10 @@
+{
+  "Home": {
+    "title": "Welcome to ProBooking",
+    "welcome": "Choose a date and book your slot easily.",
+    "name_label": "Your name",
+    "date_label": "Date",
+    "book_button": "Book Now",
+    "success": "Booking successful for {{name}} on {{date}}!"
+  }
+}

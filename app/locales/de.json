@@ -1,0 +1,10 @@
+{
+  "Home": {
+    "title": "Willkommen bei ProBooking",
+    "welcome": "Wählen Sie ein Datum und buchen Sie Ihren Termin.",
+    "name_label": "Ihr Name",
+    "date_label": "Datum",
+    "book_button": "Jetzt buchen",
+    "success": "Buchung erfolgreich für {{name}} am {{date}}!"
+  }
+}

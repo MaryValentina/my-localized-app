@@ -1,0 +1,10 @@
+{
+  "Home": {
+    "title": "Tervetuloa ProBookingiin",
+    "welcome": "Valitse päivämäärä ja varaa aikasi helposti.",
+    "name_label": "Nimesi",
+    "date_label": "Päivämäärä",
+    "book_button": "Varaa nyt",
+    "success": "Varaus onnistui: {{name}} päivälle {{date}}!"
+  }
+}
