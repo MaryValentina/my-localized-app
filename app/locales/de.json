@@ -1,10 +1,18 @@
 {
   "Home": {
     "title": "Willkommen bei ProBooking",
-    "welcome": "Wählen Sie ein Datum und buchen Sie Ihren Termin.",
+    "welcome": "Wählen Sie ein Datum und buchen Sie Ihren Termin ganz einfach.",
     "name_label": "Ihr Name",
     "date_label": "Datum",
     "book_button": "Jetzt buchen",
     "success": "Buchung erfolgreich für {{name}} am {{date}}!"
+  },
+  "UserForm": {
+    "name_label": "Ihr Name",
+    "name_placeholder": "Geben Sie Ihren Namen ein",
+    "email_label": "Ihre E-Mail",
+    "email_placeholder": "Geben Sie Ihre E-Mail-Adresse ein",
+    "submit_button": "Absenden",
+    "success_message": "Erfolgreich übermittelt für {{name}}!"
   }
 }
