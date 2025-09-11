@@ -1,36 +1,160 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ProBooking Frontend
 
-## Getting Started
+This is the **frontend** of the ProBooking system built with **Next.js**, **React**, **Tailwind CSS**, and **i18next** for localization.
+It allows users to select a date and time slot, fill in their details, and submit a booking form.
 
-First, run the development server:
+> **Note:** The backend API `/api/book` is not implemented yet. The form currently handles user input dynamically but does not send real bookings. Backend integration is required.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Features
+
+* Multi-language support with `i18next` (English, German, French, Spanish)
+* Dynamic user input handling
+* Date and time slot selection
+* Optional message field
+* Loading state for submission
+* Success message after form submission
+* Responsive design with Tailwind CSS
+
+---
+
+## Project Structure
+
+```
+/app
+  /components
+    ChromeFormFix.tsx
+    UserForm.tsx
+  /locales
+    en.json
+    de.json
+    fr.json
+    es.json
+  /page.tsx
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* `UserForm.tsx` — Main booking form component
+* `ChromeFormFix.tsx` — Wrapper to fix Chrome autofill issues
+* `/locales` — JSON files for translations
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Instructions
 
-## Learn More
+1. **Clone the repository**
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git clone <repository-url>
+cd <repository-folder>
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Install dependencies**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+yarn install
+# or
+npm install
+```
 
-## Deploy on Vercel
+3. **Run the development server**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+yarn dev
+# or
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Open in browser**
+
+```
+http://localhost:3000
+```
+
+---
+
+## Localization
+
+* Translation files are located in `app/locales/<lang>.json`.
+* To add or edit languages, update the JSON files and ensure the `next.config.js` includes them:
+
+```js
+module.exports = {
+  i18n: {
+    locales: ['en', 'de', 'fr', 'es'],
+    defaultLocale: 'en',
+  },
+};
+```
+
+* Success messages, labels, and placeholders are dynamically translated using `t('key')`.
+
+---
+
+## Styling
+
+* Tailwind CSS is used for all styling.
+* Responsive design ensures the form works on mobile, tablet, and desktop.
+
+---
+
+## Notes for Backend Integration
+
+* Current form submits via:
+
+```ts
+fetch('/api/book', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name, email, date, time, message }),
+});
+```
+
+* Backend endpoint `/api/book` must return:
+
+```json
+{
+  "success": true,
+  "message": "Buchung erfolgreich für {{name}} am {{date}}!"
+}
+```
+
+* Once backend is ready, the form will display localized booking confirmation messages dynamically.
+
+---
+
+## Linting & Formatting
+
+* Run lint:
+
+```bash
+yarn lint
+# or
+npm run lint
+```
+
+* Run prettier:
+
+```bash
+yarn format
+# or
+npm run format
+```
+
+---
+
+## Deployment on Vercel
+
+1. Push code to GitHub or Git provider.
+2. Go to [Vercel](https://vercel.com/) → New Project → Import repo.
+3. Vercel detects Next.js automatically.
+4. Click **Deploy**.
+5. Live URL: `https://<project-name>.vercel.app`
+
+> Backend API must be deployed or connected for full booking functionality.
+
+---
+
+## License
+
+MIT License
