@@ -1,10 +1,18 @@
 {
   "Home": {
-    "title": "Bienvenue chez ProBooking",
-    "welcome": "Choisissez une date et réservez votre créneau.",
+    "title": "Bienvenue sur ProBooking",
+    "welcome": "Choisissez une date et réservez votre créneau facilement.",
     "name_label": "Votre nom",
     "date_label": "Date",
-    "book_button": "Réserver",
+    "book_button": "Réserver maintenant",
     "success": "Réservation réussie pour {{name}} le {{date}} !"
+  },
+  "UserForm": {
+    "name_label": "Votre nom",
+    "name_placeholder": "Entrez votre nom",
+    "email_label": "Votre e-mail",
+    "email_placeholder": "Entrez votre adresse e-mail",
+    "submit_button": "Envoyer",
+    "success_message": "Soumission réussie pour {{name}} !"
   }
 }

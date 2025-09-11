@@ -14,11 +14,11 @@ if (!i18n.isInitialized) {
       en: { translation: en },
       de: { translation: de },
       fr: { translation: fr },
-      fi: { translation: fi }
+      fi: { translation: fi },
     },
     lng: "en",
     fallbackLng: "en",
-    interpolation: { escapeValue: false }
+    interpolation: { escapeValue: false },
   });
 }
 
