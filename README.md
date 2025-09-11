@@ -1,21 +1,16 @@
-# ProBooking Frontend
+# ProBooking (Next.js + i18next + Prisma)
 
-This is the **frontend** of the ProBooking system built with **Next.js**, **React**, **Tailwind CSS**, and **i18next** for localization.
-It allows users to select a date and time slot, fill in their details, and submit a booking form.
-
-> **Note:** The backend API `/api/book` is not implemented yet. The form currently handles user input dynamically but does not send real bookings. Backend integration is required.
+This app demonstrates a localized booking UI with a simple backend API using Next.js 15, React 19, Tailwind CSS 4, i18next, and Prisma (PostgreSQL).
 
 ---
 
 ## Features
 
-* Multi-language support with `i18next` (English, German, French, Spanish)
-* Dynamic user input handling
-* Date and time slot selection
-* Optional message field
-* Loading state for submission
-* Success message after form submission
-* Responsive design with Tailwind CSS
+- Multi-language support with `i18next` (English `en`, German `de`, French `fr`, Finnish `fi`)
+- Booking form with date, time slot, optional message
+- Backend API: `POST /api/book` (create booking), `GET /api/book` (list bookings)
+- Prisma + PostgreSQL data layer
+- Responsive styling with Tailwind CSS 4
 
 ---
 
@@ -23,33 +18,25 @@ It allows users to select a date and time slot, fill in their details, and submi
 
 ```
 /app
-  /components
-    ChromeFormFix.tsx
-    UserForm.tsx
-  /locales
-    en.json
-    de.json
-    fr.json
-    es.json
-  /page.tsx
+  /api/book/route.ts        # Booking API (POST/GET)
+  /components               # UI components
+  /i18n                     # i18next init
+  /locales                  # Translation JSON files (en, de, fr, fi)
+  /[locale]/page.tsx        # Localized page
+  /[locale]/layout.tsx      # Localized layout
+  layout.tsx                # Root layout
+  globals.css
+/prisma
+  schema.prisma             # Prisma schema (Booking model)
+/lib/prisma.ts              # Prisma client singleton
+/types/booking.ts           # Shared types for the API
 ```
-
-* `UserForm.tsx` — Main booking form component
-* `ChromeFormFix.tsx` — Wrapper to fix Chrome autofill issues
-* `/locales` — JSON files for translations
 
 ---
 
-## Setup Instructions
+## Getting Started
 
-1. **Clone the repository**
-
-```bash
-git clone <repository-url>
-cd <repository-folder>
-```
-
-2. **Install dependencies**
+1. Install dependencies
 
 ```bash
 yarn install
@@ -57,7 +44,24 @@ yarn install
 npm install
 ```
 
-3. **Run the development server**
+2. Configure environment
+
+- Create an `.env` file in the project root with your PostgreSQL connection string:
+
+```env
+# Format: postgres://USER:PASSWORD@HOST:PORT/DATABASE?schema=public
+DATABASE_URL="postgres://postgres:postgres@localhost:5432/probooking?schema=public"
+```
+
+3. Set up the database with Prisma
+
+```bash
+npx prisma migrate dev --name init
+# Optionally generate client explicitly
+npx prisma generate
+```
+
+4. Run the development server
 
 ```bash
 yarn dev
@@ -65,96 +69,70 @@ yarn dev
 npm run dev
 ```
 
-4. **Open in browser**
+Open `http://localhost:3000`.
 
-```
-http://localhost:3000
-```
+---
+
+## API
+
+- `POST /api/book`
+  - Body: `{ name: string, email: string, date: string (YYYY-MM-DD), time: string, message?: string }`
+  - Response: `{ success: true, booking: { ... } }` on success; `{ error: string }` on error
+- `GET /api/book`
+  - Returns a list of bookings ordered by date ascending
+
+Implementation notes:
+
+- Basic validation is performed (required fields and simple email regex)
+- Dates are stored as `DateTime`. Consider normalizing timezone handling for production
 
 ---
 
 ## Localization
 
-* Translation files are located in `app/locales/<lang>.json`.
-* To add or edit languages, update the JSON files and ensure the `next.config.js` includes them:
-
-```js
-module.exports = {
-  i18n: {
-    locales: ['en', 'de', 'fr', 'es'],
-    defaultLocale: 'en',
-  },
-};
-```
-
-* Success messages, labels, and placeholders are dynamically translated using `t('key')`.
+- Translation files are in `app/locales/<lang>.json` (`en`, `de`, `fr`, `fi`)
+- Components use `react-i18next`
+- A `LanguageSwitcher` is provided; consider syncing URL locale (`/[locale]`) with i18n state for SEO and UX
 
 ---
 
-## Styling
+## Prisma Model
 
-* Tailwind CSS is used for all styling.
-* Responsive design ensures the form works on mobile, tablet, and desktop.
+The `Booking` model is defined in `prisma/schema.prisma`:
 
----
-
-## Notes for Backend Integration
-
-* Current form submits via:
-
-```ts
-fetch('/api/book', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ name, email, date, time, message }),
-});
 ```
-
-* Backend endpoint `/api/book` must return:
-
-```json
-{
-  "success": true,
-  "message": "Buchung erfolgreich für {{name}} am {{date}}!"
+model Booking {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  date      DateTime
+  time      String
+  message   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 ```
 
-* Once backend is ready, the form will display localized booking confirmation messages dynamically.
+---
+
+## Scripts
+
+- `yarn dev` / `npm run dev` — Start Next.js dev server
+- `yarn build` / `npm run build` — Build
+- `yarn start` / `npm run start` — Start production server
+- `yarn lint` / `npm run lint` — Run ESLint
 
 ---
 
-## Linting & Formatting
+## Deployment
 
-* Run lint:
-
-```bash
-yarn lint
-# or
-npm run lint
-```
-
-* Run prettier:
-
-```bash
-yarn format
-# or
-npm run format
-```
+- Provide `DATABASE_URL` in the environment
+- Run `prisma migrate deploy` for production migrations
+- Deploy to your platform (e.g., Vercel). Ensure Prisma connection pooling or Accelerate if needed
 
 ---
 
-## Deployment on Vercel
+## Notes
 
-1. Push code to GitHub or Git provider.
-2. Go to [Vercel](https://vercel.com/) → New Project → Import repo.
-3. Vercel detects Next.js automatically.
-4. Click **Deploy**.
-5. Live URL: `https://<project-name>.vercel.app`
-
-> Backend API must be deployed or connected for full booking functionality.
-
----
-
-## License
-
-MIT License
+- Ensure your Postgres instance is running and accessible
+- For robust validation and rate-limiting, consider adding Zod and a limiter
