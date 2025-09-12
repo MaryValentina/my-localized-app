@@ -8,7 +8,11 @@ export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone();
 
   // Skip next internal routes
-  if (url.pathname.startsWith("/_next") || url.pathname.includes(".")) {
+  if (
+    url.pathname.startsWith("/_next") ||
+    url.pathname.includes(".") ||
+    url.pathname.startsWith("/api/")
+  ) {
     return NextResponse.next();
   }
 
