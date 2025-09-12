@@ -79,8 +79,8 @@ DATABASE_URL="postgresql://postgres:20001211@localhost:5432/booking_db"
 # Generate Prisma client
 npx prisma generate
 
-# Push schema to database
-npx prisma db push
+# Create and apply a migration (development)
+npx prisma migrate dev --name init
 
 # (Optional) Seed the database with sample data
 node scripts/seed.js
@@ -197,6 +197,14 @@ The application supports 4 languages with full i18next integration:
 
 ---
 
+## 🔁 Middleware and Routing
+
+- The app uses locale-based routing via `app/middleware.ts`.
+- API routes are excluded from locale redirects. Requests to `/api/*` bypass middleware.
+- If you add new API routes, ensure they start with `/api/` so they are not redirected to `/{locale}/api/*`.
+
+---
+
 ## Prisma Model
 
 The `Booking` model is defined in `prisma/schema.prisma`:
@@ -227,12 +235,12 @@ model Booking {
 
 ### Database Scripts
 
-| Command                | Description                       |
-| ---------------------- | --------------------------------- |
-| `npx prisma generate`  | Generate Prisma client            |
-| `npx prisma db push`   | Push schema changes to database   |
-| `npx prisma studio`    | Open Prisma Studio (database GUI) |
-| `node scripts/seed.js` | Seed database with sample data    |
+| Command                  | Description                       |
+| ------------------------ | --------------------------------- |
+| `npx prisma generate`    | Generate Prisma client            |
+| `npx prisma migrate dev` | Create/apply dev migration        |
+| `npx prisma studio`      | Open Prisma Studio (database GUI) |
+| `node scripts/seed.js`   | Seed database with sample data    |
 
 ---
 
